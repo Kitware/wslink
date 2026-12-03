@@ -2,6 +2,43 @@
 
 <!-- version list -->
 
+## v2.6.1 (2026-12-03)
+
+### Bug Fixes
+
+- **js**: Process websocket messages in order
+  ([`abd9afb`](https://github.com/Kitware/wslink/commit/abd9afbc5dc01578cfaaf98d052c3f0b4bf9811a))
+
+### Chores
+
+- **deps**: Bump aiohttp from 3.14.3 to 3.14.4
+  ([`9991e7d`](https://github.com/Kitware/wslink/commit/9991e7d964954224017d4ede2b34b5601b909f5c))
+
+- **deps**: Bump multidict from 6.7.1 to 6.9.1
+  ([`0596fe2`](https://github.com/Kitware/wslink/commit/0596fe2dcd39eb48a2b50b58f04d2cbe72499df8))
+
+- **deps**: Bump postcss-selector-parser and eslint-plugin-vue
+  ([`9f5e96e`](https://github.com/Kitware/wslink/commit/9f5e96ee42a7d1de0c918d93c2db9274908d8285))
+
+- **deps**: Bump source-map-js in /examples/chat-rpc-pub-sub/clients/js
+  ([`3449fd6`](https://github.com/Kitware/wslink/commit/3449fd6c52e63fe478a175113a875008568c3d24))
+
+- **deps**: Bump uv from 0.11.15 to 0.13.4
+  ([`800d216`](https://github.com/Kitware/wslink/commit/800d2167f25fc87ecec5849b854f64e983f454c6))
+
+- **deps**: Bump virtualenv from 21.7.13 to 21.14.13
+  ([`4fb489b`](https://github.com/Kitware/wslink/commit/4fb489be44314766b39e6648a1e08e153befd93f))
+
+- **deps-dev**: Bump source-map-js from 1.2.1 to 1.2.2 in /js-lib
+  ([`4783dff`](https://github.com/Kitware/wslink/commit/4783dff8b84b0054d3fa831a483487fca197022a))
+
+- **deps-dev**: Bump vite from 7.3.5 to 7.3.7 in /js-lib
+  ([`f88285b`](https://github.com/Kitware/wslink/commit/f88285b68d3a05e8fcd8e5f1f34f69916e7f7c84))
+
+- **deps-dev**: Bump vite in /examples/chat-rpc-pub-sub/clients/js
+  ([`092d614`](https://github.com/Kitware/wslink/commit/092d614c7111a96fd8ff9f7c232de0d952173327))
+
+
 ## v2.6.0 (2026-10-08)
 
 ### Features
