@@ -215,12 +215,25 @@ function Session(publicAPI, model) {
     return new Decoder();
   }
 
-  publicAPI.onmessage = async (event) => {
+  // Reading a chunk is asynchronous and takes longer for bigger messages, so
+  // handle them one after the other: a small message could otherwise be
+  // delivered before a bigger one received earlier (e.g. a state update
+  // published right after an RPC response).
+  let messageQueue = Promise.resolve();
+
+  async function processMessage(event) {
     const message = await unchunker.processChunk(event.data, createDecoder);
 
     if (message) {
       onCompleteMessage(message);
     }
+  }
+
+  publicAPI.onmessage = (event) => {
+    const processed = messageQueue.then(() => processMessage(event));
+    // A failing message must not block the ones after it
+    messageQueue = processed.catch(() => {});
+    return processed;
   };
 
   // --------------------------------------------------------------------------
