@@ -23,6 +23,11 @@ CLIENT_ERROR = -32099
 # 4MB is the default inside aiohttp
 MAX_MSG_SIZE = int(os.environ.get("WSLINK_MAX_MSG_SIZE", "4194304"))
 
+# Largest message an authenticated client may send, as declared in a chunk header:
+# the UnChunker allocates that much as soon as the first chunk arrives (4GB by default).
+# Lower it with WSLINK_MAX_AUTHENTICATED_MSG_SIZE when clients are not trusted.
+DEFAULT_MAX_AUTHENTICATED_MSG_SIZE = 4 * 1024 * 1024 * 1024
+
 logger = logging.getLogger(__name__)
 
 
@@ -216,10 +221,16 @@ class WslinkHandler:
                     and await self.validateToken(args[0]["secret"], client_id)
                 ):
                     self.authentified_client_ids.add(client_id)
-                    # Once a client is authenticated let the unchunker allocate memory unrestricted
+                    # Once a client is authenticated let the unchunker allocate
+                    # up to WSLINK_MAX_AUTHENTICATED_MSG_SIZE (4GB by default)
                     self.unchunkers[client_id].set_max_message_size(
-                        4 * 1024 * 1024 * 1024
-                    )  # 4GB
+                        int(
+                            os.environ.get(
+                                "WSLINK_MAX_AUTHENTICATED_MSG_SIZE",
+                                DEFAULT_MAX_AUTHENTICATED_MSG_SIZE,
+                            )
+                        )
+                    )
                     await self.sendWrappedMessage(
                         rpcid,
                         {
