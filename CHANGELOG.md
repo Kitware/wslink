@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v2.7.0 (2026-12-07)
+
+### Features
+
+- **protocol**: Configure the authenticated message size limit
+  ([`7b0a704`](https://github.com/Kitware/wslink/commit/7b0a704568a127d779690abb4e3c3fe5e0ecf079))
+
+
 ## v2.6.1 (2026-12-03)
 
 ### Bug Fixes
