@@ -18,7 +18,7 @@
     "eslint": "^8.33.0",
     "eslint-plugin-vue": "^10.11.1",
     "prettier": "^2.7.1",
-    "vite": "^8.1.6"
+    "vite": "^8.1.7"
   },
   "browserslist": [
     "> 1%",
